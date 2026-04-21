@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.cube.state": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            { "sitting": "q.property('cube_mob:is_sitting')" },
+            { "digging": "q.property('cube_mob:is_digging')" }
+          ]
+        },
+        "sitting": {
+          "transitions": [
+            { "default": "!q.property('cube_mob:is_sitting')" }
+          ]
+        },
+        "digging": {
+          "transitions": [
+            { "default": "!q.property('cube_mob:is_digging')" }
+          ]
+        }
+      }
+    }
+  }
+}

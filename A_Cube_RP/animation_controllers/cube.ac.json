@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.cube.state": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle",
+            { "walk": "q.modified_move_speed > 0.05" }
+          ],
+          "transitions": [
+            { "sitting": "q.property('cube_mob:is_sitting')" },
+            { "digging": "q.property('cube_mob:is_digging')" }
+          ]
+        },
+        "sitting": {
+          "animations": ["sit"],
+          "transitions": [
+            { "default": "!q.property('cube_mob:is_sitting')" }
+          ]
+        },
+        "digging": {
+          "animations": ["dig"],
+          "transitions": [
+            { "default": "!q.property('cube_mob:is_digging')" }
+          ]
+        }
+      }
+    }
+  }
+}
