@@ -1,0 +1,3 @@
+pack.name=A Cube - Behavior Pack
+pack.description=Adds "A Cube", a cute tameable cube mob that digs up loot for you.
+entity.cube_mob:a_cube.name=A Cube

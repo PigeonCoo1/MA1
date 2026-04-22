@@ -1,0 +1,4 @@
+pack.name=A Cube - Resource Pack
+pack.description=Models, textures, and animations for the A Cube mob.
+entity.cube_mob:a_cube.name=A Cube
+item.spawn_egg.entity.cube_mob:a_cube.name=Spawn A Cube

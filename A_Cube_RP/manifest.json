@@ -1,0 +1,23 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "A Cube - Resource Pack",
+    "description": "Models, textures, and animations for the A Cube mob.",
+    "uuid": "4a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "version": [1, 0, 0]
+    }
+  ]
+}
