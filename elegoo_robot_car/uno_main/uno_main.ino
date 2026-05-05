@@ -17,11 +17,13 @@
 
 #include <Servo.h>
 
-// --- Motor driver (TB6612-style: one direction pin + one PWM pin per side) ---
-const uint8_t PIN_IN1  = 7;   // left direction (HIGH = forward)
-const uint8_t PIN_IN2  = 8;   // right direction (HIGH = forward)
-const uint8_t PIN_ENA  = 5;   // left PWM
-const uint8_t PIN_ENB  = 6;   // right PWM
+// --- Motor driver (ELEGOO V4.0 TB6612: full H-bridge, 4 dir pins + 2 PWM) ---
+const uint8_t PIN_IN1  = 7;    // left motor dir A
+const uint8_t PIN_IN2  = 8;    // left motor dir B
+const uint8_t PIN_IN3  = 9;    // right motor dir A
+const uint8_t PIN_IN4  = 11;   // right motor dir B
+const uint8_t PIN_ENA  = 5;    // left PWM
+const uint8_t PIN_ENB  = 6;    // right PWM
 
 // --- HC-SR04 ultrasonic ---
 const uint8_t PIN_TRIG = A5;
@@ -51,8 +53,12 @@ Ball ball;
 
 // signed speeds: positive = forward, negative = reverse, range -255..255
 void drive(int leftSpeed, int rightSpeed) {
+  // Left motor: IN1 HIGH + IN2 LOW = forward; reversed = reverse.
   digitalWrite(PIN_IN1, leftSpeed  >= 0 ? HIGH : LOW);
-  digitalWrite(PIN_IN2, rightSpeed >= 0 ? HIGH : LOW);
+  digitalWrite(PIN_IN2, leftSpeed  >= 0 ? LOW  : HIGH);
+  // Right motor: IN3 LOW + IN4 HIGH = forward (mirrored on the chassis).
+  digitalWrite(PIN_IN3, rightSpeed >= 0 ? LOW  : HIGH);
+  digitalWrite(PIN_IN4, rightSpeed >= 0 ? HIGH : LOW);
   analogWrite(PIN_ENA, constrain(abs(leftSpeed),  0, 255));
   analogWrite(PIN_ENB, constrain(abs(rightSpeed), 0, 255));
 }
@@ -60,6 +66,10 @@ void drive(int leftSpeed, int rightSpeed) {
 void stopMotors() {
   analogWrite(PIN_ENA, 0);
   analogWrite(PIN_ENB, 0);
+  digitalWrite(PIN_IN1, LOW);
+  digitalWrite(PIN_IN2, LOW);
+  digitalWrite(PIN_IN3, LOW);
+  digitalWrite(PIN_IN4, LOW);
 }
 
 // ---------- Sensing ----------
@@ -155,10 +165,14 @@ void cruise() {
 void setup() {
   pinMode(PIN_IN1, OUTPUT);
   pinMode(PIN_IN2, OUTPUT);
+  pinMode(PIN_IN3, OUTPUT);
+  pinMode(PIN_IN4, OUTPUT);
   pinMode(PIN_ENA, OUTPUT);
   pinMode(PIN_ENB, OUTPUT);
   pinMode(PIN_TRIG, OUTPUT);
   pinMode(PIN_ECHO, INPUT);
+
+  stopMotors();
 
   headServo.attach(PIN_SERVO);
   headServo.write(90);
